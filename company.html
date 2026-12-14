@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="css/card-green.css?v=20260922-card2">
 <!-- CODEX / 2026-09-26: shared closing wordmark and homepage brand visibility. -->
 <link rel="stylesheet" href="css/brand-close-20260926.css?v=20261014-edge1">
-<!-- CODEX / 2026-12-14: Keep the company profile accessible above the construction story. -->
+<!-- CODEX / 2026-12-14: Illustrate the message with the homepage timber measuring shot and keep the director listing in the profile. -->
 <style id="company-story">
   .company-hero {
     position: relative;
@@ -38,12 +38,12 @@
   .company-photo {
     position: absolute;
     z-index: -1;
-    inset: 0 0 0 auto;
-    width: 68%;
-    height: 100%;
+    inset: var(--header-h) 0 0 auto;
+    width: min(68%, 1240px);
+    height: calc(100% - var(--header-h));
     object-fit: cover;
-    object-position: 80% 50%;
-    mask-image: linear-gradient(90deg, transparent, #000 66%);
+    object-position: 38% 50%;
+    mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.2) 27%, #000 57%);
   }
   .company-hero h1 { font-size: clamp(32px, 3.85vw, 58px); line-height: 1.55; }
   .company-hero .company-intro { max-width: min(34em, 54%); margin: 28px 0; }
@@ -62,8 +62,7 @@
   .company-page .kicker { margin: 0 0 16px; }
   .company-copy p { margin: 0; }
   .company-copy p + p { margin-top: 1.15em; }
-  .company-copy .signature { font-family: var(--serif); text-align: right; }
-  .signature span, .company-facts dt span, .company-facts .source span { white-space: nowrap; }
+  .company-facts dt span, .company-facts .source span { white-space: nowrap; }
   .company-facts {
     margin: clamp(32px, 4vw, 58px) 0 0;
     padding-top: 28px;
@@ -155,8 +154,7 @@
   @media (max-width: 920px) {
     .company-row { grid-template-columns: 1fr; }
     .company-facts .comparison { gap: 4px 1.1em; }
-    .company-hero .company-intro { max-width: 63%; }
-    .company-photo { width: 70%; object-position: 82% 50%; }
+    .company-photo { width: 70%; object-position: 53% 50%; }
   }
   @media (max-width: 680px) {
     .company-hero { padding-block: calc(var(--header-h) + 42px) 0; display: flex; flex-direction: column; }
@@ -165,8 +163,8 @@
       position: static;
       width: 100%;
       height: clamp(195px, 59vw, 315px);
-      object-position: 85% 54%;
-      mask-image: linear-gradient(transparent, #000 36%);
+      object-position: 66% 50%;
+      mask-image: linear-gradient(transparent, #000 23%);
     }
     .company-hero h1 { font-size: clamp(21px, 6.65vw, 36px); letter-spacing: .035em; }
     .company-hero .company-intro { max-width: none; margin: 22px 0 12px; }
@@ -207,7 +205,7 @@
   <!-- /SITE HEADER -->
   <main id="main" class="company-page">
     <header class="page-hero company-hero">
-      <img class="company-photo" src="images/craft-workers-20260926.webp" width="1600" height="900" fetchpriority="high" alt="">
+      <img class="company-photo" src="images/company-timber-measure-20261214.webp" width="1920" height="1080" fetchpriority="high" alt="">
       <div class="wrap">
         <p class="kicker" lang="en">Company</p>
         <h1>なぜ、こう納めたのか。<br>その判断を、次の現場へ。<span class="en-line" lang="en">Passing on experience through BIM.</span></h1>
@@ -230,7 +228,6 @@
             <p>図面同士の食い違いや、まだ決まっていない納まりを洗い出す。工程から逆算して、いつまでに誰と何を決めるかを考える。私が現場監督として取り組んできた仕事の一つです。</p>
             <p>2D図面をどれだけ丁寧に読み込んでも、いざ施工する段階で、関係者の認識の違いに気づくことがあります。そのたびに現場を支えてきたのは、技術者の経験と時間でした。</p>
             <p>熟練者が若手一人ひとりに教えられる時間には限りがあります。施工前に建物をBIMで組み上げ、問題を早く見つける。さらに、所長が何を確かめ、なぜその納まりを選んだのかを、若手が後からたどれる形で残す。私は、これからの日本の建設業に、こうした施工BIMの活用が欠かせないと考えています。</p>
-            <p class="signature">株式会社Tojo nexus　<span>代表取締役　東條 浩幸</span></p>
           </div>
         </div>
         <dl class="company-facts">
