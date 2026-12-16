@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 355" width="660" height="355">
+  <title>翌日の搬入予定と作業範囲の例</title>
+  <defs>
+    <pattern id="fill" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <path d="M0 0V10" stroke="#75bba1" stroke-width="4"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0c5f54"/></marker>
+    <g id="p"><path d="M-6 -6H6V6H-6Z" fill="#6e8987"/></g>
+  </defs>
+  <path fill="#f7faf8" d="M0 0H660V355H0Z"/>
+  <path d="M0 0H88V355H0Z" fill="#c8d7d6"/>
+  <path d="M44 0V355" stroke="white" stroke-width="3" stroke-dasharray="22 15"/>
+  <g fill="none" stroke="#587a77" stroke-width="2">
+    <path d="M104 189V22H635V330H104V298"/>
+    <path d="M135 53H421V167H135Z M421 53H603V167H421 M492 53V167 M492 114H603"/>
+  </g>
+  <path d="M135 53H421V167H135Z" fill="#d3f1df"/>
+  <path d="M135 53H421V167H135Z" fill="url(#fill)"/>
+  <path d="M135 53H421V167H135Z" fill="none" stroke="#087953" stroke-dasharray="8 4" stroke-width="3"/>
+  <rect x="188" y="79" width="180" height="62" rx="3" fill="#f8fffc"/>
+  <g stroke="#819a96" stroke-width="2" fill="none"><path d="M503 61V106H548V61ZM503 61L548 106M548 61L503 106M559 61H594V106H559ZM559 61L594 106M594 61L559 106"/></g>
+  <use href="#p" x="135" y="53"/><use href="#p" x="278" y="53"/><use href="#p" x="421" y="53"/><use href="#p" x="603" y="53"/>
+  <use href="#p" x="135" y="167"/><use href="#p" x="278" y="167"/><use href="#p" x="421" y="167"/><use href="#p" x="603" y="167"/>
+  <rect x="419" y="196" width="184" height="108" fill="#ffe6bd" stroke="#b87c2a" stroke-width="2" stroke-dasharray="6 3"/>
+  <path d="M44 311V247H157M296 247H399" fill="none" stroke="#0c5f54" stroke-width="5" stroke-dasharray="10 4" marker-end="url(#arrow)"/>
+  <rect x="177" y="223" width="72" height="43" rx="2" fill="#7aa4a0" stroke="#173d3c" stroke-width="3"/>
+  <path d="M254 221H276L285 230V259L276 268H254Z" fill="#124d48"/>
+  <path d="M269 228H275L280 233V256L275 261H269Z" fill="white"/>
+  <g font-family="'Noto Sans JP','Yu Gothic',sans-serif" text-anchor="middle" font-size="20" font-weight="700" fill="#113d39">
+    <text x="278" y="105">作業範囲</text>
+    <text x="278" y="130" font-size="18" font-weight="500">9:00〜17:00</text>
+    <text x="511" y="243" fill="#6d4316">資材置き場</text>
+    <text x="511" y="274" font-size="18" fill="#6d4316" font-weight="500">木材　12/3〜12/9</text>
+    <text x="246" y="304" font-size="19">搬入  10:00　4t車 1台</text>
+  </g>
+</svg>

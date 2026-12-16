@@ -3,6 +3,7 @@ const NAV = [
   { href: "mission.html", label: "MISSION" },
   { href: "service.html", label: "SERVICE" },
   { href: "bim.html", label: "BIM" },
+  { href: "nexus.html", label: "現場管制NEXUS" },
   { href: "career.html", label: "CAREER" },
   { href: "contact.html", label: "CONTACT" },
 ];
@@ -69,6 +70,7 @@ function footerHTML() {
       <nav class="wrap footer-links" aria-label="ページと施工BIMの活用ガイド">
         <a href="service.html">施工BIMの外注・制作支援</a>
         <a href="bim.html">施工BIMとは</a>
+        <a href="nexus.html">現場管制NEXUS</a>
         <a href="bim-clash-detection.html">干渉チェックの進め方</a>
         <a href="bim-meeting-documents.html">打ち合わせ資料のつくり方</a>
         <a href="company.html">会社概要</a>

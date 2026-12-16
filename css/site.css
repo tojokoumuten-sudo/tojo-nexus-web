@@ -228,6 +228,7 @@ h3 {
 }
 
 .nav a {
+  white-space: nowrap;
   font-size: 11px;
   letter-spacing: 0.22em;
   color: rgba(247, 244, 238, 0.72);
@@ -784,6 +785,12 @@ h3 {
   display: block;
 }
 
+/* Leave room for the seven links just above the menu breakpoint. */
+@media (min-width: 901px) and (max-width: 1000px) {
+  #main-navigation { gap: clamp(8px, 10vw - 82px, 16px); }
+  #main-navigation a { letter-spacing: .05em; }
+}
+
 @media (max-width: 900px) {
   .nav {
     display: none;
@@ -793,20 +800,29 @@ h3 {
     display: none;
   }
 
+  .header .nav.is-open {
+    gap: 0;
+  }
+
   .nav.is-open {
     display: flex;
+    justify-content: flex-start;
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
     flex-direction: column;
-    gap: 0;
     background: #0b0d10;
     border-bottom: 1px solid var(--line);
     padding: 8px 0 16px;
   }
 
   .nav.is-open a {
+    flex: none;
     padding: 14px 24px;
     font-size: 13px;
   }
