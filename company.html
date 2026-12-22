@@ -60,45 +60,100 @@
   }
   .company-page h2 { font-size: clamp(24px, 2.45vw, 35px); line-height: 1.65; }
   .company-page .kicker { margin: 0 0 16px; }
-  .company-copy p { margin: 0; }
-  .company-copy p + p { margin-top: 1.15em; }
-  /* CODEX / 2026-12-22: use a single, readable column for the signed letter. */
-  .company-letter { max-width: 47rem; }
-  .letter-heading { margin-bottom: clamp(24px, 3.2vw, 42px); }
-  .company-copy { font-size: clamp(1rem, 1.2vw, 1.075rem); line-break: strict; }
+  /* CODEX / 2026-12-22. Keep the greeting in reading order across two columns on wide screens. */
+  .company-page .company-greeting { padding-block: clamp(32px, 5vh, 64px); }
+  .company-letter { max-width: 1180px; }
+  .company-letter p { margin: 0; }
+  .letter-heading {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 1.45em;
+  }
+  .company-letter h2 { font-size: 1.8rem; line-height: 1.45; }
+  .company-letter .kicker { margin: 0 0 0 auto; font-size: .69rem; }
+  .letter-welcome { font-size: .925rem; letter-spacing: .02em; }
+  .company-copy {
+    font-size: clamp(.9375rem, 1.14vw, 1rem);
+    line-height: 1.8;
+    letter-spacing: .025em;
+    line-break: strict;
+    text-wrap: pretty;
+  }
+  .letter-body, .letter-end {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+  .company-letter { --gutter: clamp(42px, 4.7vw, 72px); }
+  .letter-col + .letter-col { position: relative; }
+  .letter-col + .letter-col::before {
+    content: ""; position: absolute; inset: 0 auto 0 calc(var(--gutter) / -2);
+    width: 1px; background: var(--line);
+  }
+  .letter-col p + p { margin-top: .85em; }
+  .letter-col .letter-lead {
+    font: 600 clamp(1.05rem, 1.34vw, 1.125rem)/1.65 var(--serif);
+    letter-spacing: .012em;
+  }
+  .letter-lead strong { font-weight: inherit; }
+  .letter-point strong { font: 600 1.06em/1.65 var(--serif); }
   .letter-unit { display: inline-block; max-width: 100%; text-wrap: balance; }
-  .company-copy .letter-thought { font: 600 clamp(15px, 4.7vw, 19px)/1.8 var(--serif); letter-spacing: .015em; }
-  .company-copy .letter-thought + p { margin-top: .45em; }
-  .company-copy .letter-emphasis {
+  .letter-end {
     border-top: 1px solid var(--line);
-    margin-top: clamp(36px, 4.1vw, 56px);
-    padding-top: clamp(26px, 3vw, 40px);
+    margin-top: 1.55em;
+    padding-top: 1.35em;
+    align-items: center;
   }
-  .letter-emphasis strong {
-    font: 600 clamp(19px, 1.8vw, 24px)/1.8 var(--serif);
-    letter-spacing: .035em;
+  .letter-pledge {
+    font: 600 1.13em/1.75 var(--serif);
+    letter-spacing: .045em;
   }
-  .letter-emphasis span { display: inline-block; max-width: 100%; text-wrap: balance; }
-  .company-copy .letter-pledge {
-    width: fit-content;
-    margin: clamp(30px, 4vw, 52px) auto;
-    font: 600 clamp(16px, 4.8vw, 25px)/2 var(--serif);
-    letter-spacing: .04em;
+  .letter-pledge strong { font-weight: inherit; }
+  .letter-end .letter-signature { text-align: right; margin-top: .65em; }
+  .letter-signature span { white-space: nowrap; }
+  .letter-signature .director { margin-left: .95em; }
+  .letter-signature .name { font: 600 1.3em/1.4 var(--serif); letter-spacing: .065em; }
+  @media (min-width: 1001px) and (max-height: 820px) {
+    .company-page .company-greeting { padding-block: 24px; }
+    .company-letter { --gutter: 48px; }
+    .company-letter h2 { font-size: 1.65rem; }
+    .letter-heading { margin-bottom: 1em; }
+    .company-copy { font-size: .9375rem; line-height: 1.67; }
+    .letter-col p + p { margin-top: .72em; }
+    .letter-end { margin-top: 1.1em; padding-top: 1em; }
   }
-  .company-copy .letter-signature {
-    margin-top: 2em;
-    text-align: right;
-    line-height: 2;
+  @media (min-width: 1001px) and (max-height: 685px) {
+    .company-copy { font-size: .9rem; line-height: 1.6; }
+    .letter-col .letter-lead { font-size: 1.025rem; }
+    .letter-col p + p { margin-top: .6em; }
+    .letter-heading { margin-bottom: .8em; }
+    .letter-end { margin-top: .9em; padding-top: .8em; }
   }
-  .letter-signature span { font: 600 1.35em/1.7 var(--serif); letter-spacing: .09em; }
+  @media (max-width: 1000px) {
+    .company-letter { max-width: 43rem; }
+    .letter-heading { display: grid; grid-template-columns: auto 1fr; gap: 14px; margin-bottom: 20px; }
+    .letter-welcome { grid-column: 1/-1; grid-row: 2; line-height: 1.75; }
+    .letter-body, .letter-end { grid-template-columns: 1fr; gap: 20px; }
+    .letter-col + .letter-col::before { content: none; }
+    .letter-end { margin-top: 1.25em; padding-top: 1.25em; }
+    .letter-pledge { width: fit-content; margin-inline: auto; }
+    .letter-signature .director { margin-left: 0; }
+    .letter-signature .company-name { display: block; }
+    .company-copy { font-size: .96875rem; line-height: 1.8; }
+    .company-letter h2 { font-size: 1.5rem; }
+    .letter-pledge { font-size: clamp(.875rem, 4.55vw, 1.125rem); }
+    .letter-end .letter-signature { margin-top: 1em; }
+  }
+  @media (max-width: 440px) {
+    .company-hero .company-links { gap: 6px 14px; }
+    .company-hero .company-links .text-link { gap: 4px; font-size: .84rem; }
+  }
   /* The original hero link and direct #profile URLs open the company details. */
   .company-profile:not(:target) { display: none; }
   .company-profile { scroll-margin-top: var(--header-h); }
   .company-profile .table .th-en { color: #c4d5d6; }
   .company-profile .text-link { margin-top: 18px; }
-  @media (max-width: 420px) {
-    .company-copy .letter-pledge { font-size: clamp(14px, 4.7vw, 19px); }
-  }
   .company-profile { border-top: 1px solid var(--line); }
   .company-profile .table td { overflow-wrap: anywhere; }
   .company-profile .table tr:first-child > * { padding-top: 0; }
@@ -156,42 +211,46 @@
         <h1>なぜ、こう納めたのか。<br>その判断を、次の現場へ。<span class="en-line" lang="en">Passing on experience through BIM.</span></h1>
         <p class="company-intro">Tojo nexusは、日本の建設会社の施工BIMを支援しています。意匠・構造・設備の図面をもとに、納まりの検討に使う3次元モデルと図面を作成・更新します。</p>
         <div class="company-links">
+          <a class="text-link" href="#message">ご挨拶へ<span aria-hidden="true">↓</span></a>
           <a class="text-link" href="#profile">会社概要へ<span aria-hidden="true">↓</span></a>
           <a class="text-link" href="service.html#for-builders">施工会社向けの支援内容<span aria-hidden="true">→</span></a>
         </div>
       </div>
     </header>
 
-    <!-- CODEX / 2026-12-22: Representative greeting supplied by Tojo nexus. -->
+    <!-- CODEX / 2026-12-22: the founder's message, including its original closing pledge. -->
     <section class="section company-greeting" aria-labelledby="message">
       <div class="wrap company-letter">
         <header class="letter-heading">
-          <p class="kicker" lang="en">Message</p>
           <h2 id="message">ご挨拶</h2>
+          <p class="letter-welcome">このたびは、弊社ホームページをご覧いただき、<span class="letter-unit">誠にありがとうございます。</span></p>
+          <p class="kicker" lang="en">Message</p>
         </header>
         <div class="company-copy">
-          <p>このたびは、弊社ホームページを<span class="letter-unit">ご覧いただき、</span><span class="letter-unit">誠にありがとうございます。</span></p>
-          <p>私はこれまで、現場監督として<span class="letter-unit">建設現場に携わってきました。</span></p>
-          <p>2D図面を頭の中で3Dに置き換え、どれだけ丁寧に確認しても、いざ工事が始まると、認識の相違や想定外の問題への対応に追われます。</p>
-          <p class="letter-thought">「もっと早い段階で気づいていれば。」</p>
-          <p>そう思うことが、<span class="letter-unit">幾度となくありました。</span></p>
-          <p>その対応に費やす時間や現場のリスクを考えれば、多少の手間をかけてでも、着工前に実際の現場と同じ空間、同じ施工順序で建物を一度組み上げる価値がある。<span class="letter-unit">以前からそう感じていました。</span></p>
-          <p>しかし、現場監督が一人でも足りない状況で、自分が現場を離れていいのか。そう考えると、なかなか一歩を踏み出せずにいました。</p>
-          <p class="letter-emphasis"><strong><span>転機となったのは、</span><span>AIの急速な進化です。</span></strong></p>
-          <p>一つひとつの部材に情報を持たせられるBIMは、AIと非常に相性の良い技術です。現場で生じた問題、熟練技術者の判断とその根拠、そして結果までを蓄積することで、AIを通じて過去の経験を<span class="letter-unit">次の現場に生かすことができます。</span></p>
-          <p>自分が一つの現場で悩み、試行錯誤の末にたどり着いた答えが、どこかの現場で同じように悩む<span class="letter-unit">技術者の役に立つ。</span></p>
-          <p class="letter-emphasis"><strong><span>一人の技術者の経験で、</span><span>いくつもの現場を</span><span>支えることができる。</span></strong></p>
-          <p>そんな可能性を感じる中、周りを見渡せば、<span class="letter-unit">私自身が</span>これまで頼りにしてきた方々は、皆、<span class="letter-unit">それぞれの現場に</span><span class="letter-unit">欠かせない存在でした。</span></p>
-          <p>幸いにも、当時の私には<span class="letter-unit">挑戦できる環境がありました。</span></p>
-          <p>それなら、自分にできることから<span class="letter-unit">始めてみよう。</span></p>
-          <p>そんな思いから、<span class="letter-unit">Tojo nexusは始まりました。</span></p>
-          <p>現場で培った技術や経験を設計段階に還元することで、施工の合理化、品質の向上、工事費の抑制につながり、その恩恵は施主にも、建物の完成後にも及びます。</p>
-          <p>弊社は、日本人の建築士・施工管理技士が直接品質管理を担い、ベトナムの豊富な技術人材とコスト面の優位性を生かすことで、日本の建設会社の競争力向上に貢献してまいります。</p>
-          <p class="letter-emphasis"><strong><span>今いる技術者の力で、</span><span>これまでの何倍もの</span><span>現場を支えられる未来へ。</span></strong></p>
-          <p>現場の苦労を知る一人として、現場で働く人たちの負担を少しでも減らし、これまで培ってきた技術や経験を次の世代に残したい。</p>
-          <p class="letter-pledge"><strong>「BIMで現場を止めない。<br>　BIMで技術者を守る。<br>　BIMで日本の建設を前に進める。」</strong></p>
-          <p><span class="letter-unit">建設会社の皆さまと、</span><span class="letter-unit">ともに成長し、</span><span class="letter-unit">その未来を実現する</span><span class="letter-unit"><span class="letter-unit">パートナーでありたいと</span><span class="letter-unit">考えています。</span></span></p>
-          <p class="letter-signature">株式会社Tojo nexus<br>代表取締役　<span>東條 浩幸</span></p>
+          <div class="letter-body">
+            <div class="letter-col">
+              <p class="letter-lead">「もっと早い段階で気づいていれば。」</p>
+              <p>現場監督として、幾度となくそう思いました。<span class="letter-unit">2D図面</span>をどれだけ丁寧に読み込んでも、頭の中に描く納まりは人それぞれ。工事が始まって初めて、その違いに気づくことがあります。</p>
+              <p>着工前にBIMを使って、建物を<span class="letter-unit">一度</span><span class="letter-unit">3Dで</span>組み上げてみる。実際の施工手順をたどれば、<span class="letter-unit">問題にもっと早く気づける。</span><br>そう思いながらも、監督が足りない中、自分が現場を離れていいのかと<span class="letter-unit">迷っていました。</span></p>
+              <p class="letter-point"><strong><span class="letter-unit">転機となったのは、</span><span class="letter-unit">AIの急速な進化です。</span></strong></p>
+              <p>BIMには、現場で起きた問題や、熟練技術者の判断とその根拠、結果までを部材ごとに記録できます。AIで似た事例を探せれば、自分が悩み抜いて出した答えが、別の現場で同じように悩む人の<span class="letter-unit">役に立つ。</span></p>
+            </div>
+            <div class="letter-col">
+              <p class="letter-lead"><strong><span class="letter-unit">一人の技術者の経験で、</span><span class="letter-unit">いくつもの現場を</span><span class="letter-unit">支えることができる。</span></strong></p>
+              <p>そんな可能性を感じる中、周りを見渡せば、<span class="letter-unit">私自身が</span>これまで頼りにしてきた方々は、皆、<span class="letter-unit">それぞれの現場に</span><span class="letter-unit">欠かせない存在でした。</span><br>幸いにも、当時の私には<span class="letter-unit">挑戦できる環境がありました。</span></p>
+              <p>それなら、自分にできることから<span class="letter-unit">始めてみよう。</span><br>そんな思いから、<span class="letter-unit">Tojo nexusは始まりました。</span></p>
+              <p>現場の知恵を設計に生かせば、手戻りが減り、品質を守りながら工事費を抑えやすくなります。施工の記録は、引き渡し後も施主の<span class="letter-unit">修繕計画に役立ちます。</span></p>
+              <p>弊社では、日本人の建築士・施工管理技士が直接品質管理を担います。<span class="letter-unit">ベトナム</span>の豊富な技術人材とコスト面の強みを生かし、日本の建設会社の<span class="letter-unit">競争力向上に貢献します。</span></p>
+              <p class="letter-point"><strong><span class="letter-unit">今いる技術者の力で、</span><span class="letter-unit">これまでの何倍もの</span><span class="letter-unit">現場を支えられる未来へ。</span></strong></p>
+            </div>
+          </div>
+          <div class="letter-end">
+            <p class="letter-pledge"><strong>「BIMで現場を止めない。<br>　BIMで技術者を守る。<br>　BIMで日本の建設を前に進める。」</strong></p>
+            <div>
+              <p>現場で働く人の負担を減らし、培ってきた技術を次の世代へ。<span class="letter-unit">建設会社の皆さまと、</span>ともに成長するパートナーでありたいと考えています。</p>
+              <p class="letter-signature"><span class="company-name">株式会社Tojo nexus</span> <span class="director">代表取締役　<span class="name">東條 浩幸</span></span></p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
