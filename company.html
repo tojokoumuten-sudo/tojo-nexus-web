@@ -105,11 +105,6 @@
     padding-top: 1.35em;
     align-items: center;
   }
-  .letter-pledge {
-    font: 600 1.13em/1.75 var(--serif);
-    letter-spacing: .045em;
-  }
-  .letter-pledge strong { font-weight: inherit; }
   .letter-end .letter-signature { text-align: right; margin-top: .65em; }
   .letter-signature span { white-space: nowrap; }
   .letter-signature .director { margin-left: .95em; }
@@ -137,12 +132,10 @@
     .letter-body, .letter-end { grid-template-columns: 1fr; gap: 20px; }
     .letter-col + .letter-col::before { content: none; }
     .letter-end { margin-top: 1.25em; padding-top: 1.25em; }
-    .letter-pledge { width: fit-content; margin-inline: auto; }
     .letter-signature .director { margin-left: 0; }
     .letter-signature .company-name { display: block; }
     .company-copy { font-size: .96875rem; line-height: 1.8; }
     .company-letter h2 { font-size: 1.5rem; }
-    .letter-pledge { font-size: clamp(.875rem, 4.55vw, 1.125rem); }
     .letter-end .letter-signature { margin-top: 1em; }
   }
   @media (max-width: 440px) {
@@ -218,7 +211,7 @@
       </div>
     </header>
 
-    <!-- CODEX / 2026-12-22: the founder's message, including its original closing pledge. -->
+    <!-- CODEX / 2026-12-22: approved greeting with a personal closing and signature. -->
     <section class="section company-greeting" aria-labelledby="message">
       <div class="wrap company-letter">
         <header class="letter-heading">
@@ -229,25 +222,23 @@
         <div class="company-copy">
           <div class="letter-body">
             <div class="letter-col">
-              <p class="letter-lead">「もっと早い段階で気づいていれば。」</p>
-              <p>現場監督として、幾度となくそう思いました。<span class="letter-unit">2D図面</span>をどれだけ丁寧に読み込んでも、頭の中に描く納まりは人それぞれ。工事が始まって初めて、その違いに気づくことがあります。</p>
-              <p>着工前にBIMを使って、建物を<span class="letter-unit">一度</span><span class="letter-unit">3Dで</span>組み上げてみる。実際の施工手順をたどれば、<span class="letter-unit">問題にもっと早く気づける。</span><br>そう思いながらも、監督が足りない中、自分が現場を離れていいのかと<span class="letter-unit">迷っていました。</span></p>
+              <p>私はこれまで、現場監督として<span class="letter-unit">建設現場に携わってきました。</span></p>
+              <p><span class="letter-unit">2D図面</span>を頭の中で<span class="letter-unit">3D</span>に置き換え、どれだけ丁寧に確認しても、工事が始まると認識の相違や<span class="letter-unit">想定外の問題</span>が生じます。</p>
+              <p>だからこそ、着工前にBIMで実際の現場と同じ<span class="letter-unit">施工順序</span>で建物を一度組み上げ、問題を先回りして<span class="letter-unit">解決する価値を</span>感じていました。</p>
               <p class="letter-point"><strong><span class="letter-unit">転機となったのは、</span><span class="letter-unit">AIの急速な進化です。</span></strong></p>
-              <p>BIMには、現場で起きた問題や、熟練技術者の判断とその根拠、結果までを部材ごとに記録できます。AIで似た事例を探せれば、自分が悩み抜いて出した答えが、別の現場で同じように悩む人の<span class="letter-unit">役に立つ。</span></p>
+              <p>BIMには、現場で生じた問題、<span class="letter-unit">熟練技術者</span>の判断とその根拠、そして結果までを<span class="letter-unit">蓄積できます。</span></p>
             </div>
             <div class="letter-col">
-              <p class="letter-lead"><strong><span class="letter-unit">一人の技術者の経験で、</span><span class="letter-unit">いくつもの現場を</span><span class="letter-unit">支えることができる。</span></strong></p>
-              <p>そんな可能性を感じる中、周りを見渡せば、<span class="letter-unit">私自身が</span>これまで頼りにしてきた方々は、皆、<span class="letter-unit">それぞれの現場に</span><span class="letter-unit">欠かせない存在でした。</span><br>幸いにも、当時の私には<span class="letter-unit">挑戦できる環境がありました。</span></p>
-              <p>それなら、自分にできることから<span class="letter-unit">始めてみよう。</span><br>そんな思いから、<span class="letter-unit">Tojo nexusは始まりました。</span></p>
-              <p>現場の知恵を設計に生かせば、手戻りが減り、品質を守りながら工事費を抑えやすくなります。施工の記録は、引き渡し後も施主の<span class="letter-unit">修繕計画に役立ちます。</span></p>
-              <p>弊社では、日本人の建築士・施工管理技士が直接品質管理を担います。<span class="letter-unit">ベトナム</span>の豊富な技術人材とコスト面の強みを生かし、日本の建設会社の<span class="letter-unit">競争力向上に貢献します。</span></p>
-              <p class="letter-point"><strong><span class="letter-unit">今いる技術者の力で、</span><span class="letter-unit">これまでの何倍もの</span><span class="letter-unit">現場を支えられる未来へ。</span></strong></p>
+              <p>一人の技術者が試行錯誤の末にたどり着いた答えが、<span class="letter-unit">AIを通じて、</span>いくつもの現場で同じように悩む技術者の<span class="letter-unit">役に立つ。</span></p>
+              <p class="letter-lead"><strong><span class="letter-unit">そこに、私自身が</span><span class="letter-unit">これから取り組むべき</span><span class="letter-unit">仕事があると感じました。</span></strong></p>
+              <p>現場の経験を設計に還元することで、品質の向上や工事費の抑制につながり、完成後の<span class="letter-unit">維持管理にも役立ちます。</span></p>
+              <p>弊社は、日本人の建築士・<span class="letter-unit">施工管理技士</span>が直接品質管理を担い、<span class="letter-unit">ベトナム</span>の豊富な技術人材とコスト面の優位性を生かし、日本の建設会社を<span class="letter-unit">支えてまいります。</span></p>
             </div>
           </div>
           <div class="letter-end">
-            <p class="letter-pledge"><strong>「BIMで現場を止めない。<br>　BIMで技術者を守る。<br>　BIMで日本の建設を前に進める。」</strong></p>
+            <p class="letter-point"><strong><span class="letter-unit">現場の苦労を知る一人として、</span>働く人たちの負担を少しでも減らし、培ってきた技術と経験を<span class="letter-unit">次の世代に残したい。</span></strong></p>
             <div>
-              <p>現場で働く人の負担を減らし、培ってきた技術を次の世代へ。<span class="letter-unit">建設会社の皆さまと、</span>ともに成長するパートナーでありたいと考えています。</p>
+              <p>今いる技術者の力で、これまでの何倍もの現場を支えられる未来を、<span class="letter-unit">建設会社の皆さまと</span><span class="letter-unit">ともに築いてまいります。</span></p>
               <p class="letter-signature"><span class="company-name">株式会社Tojo nexus</span> <span class="director">代表取締役　<span class="name">東條 浩幸</span></span></p>
             </div>
           </div>
