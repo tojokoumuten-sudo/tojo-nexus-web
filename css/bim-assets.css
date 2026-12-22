@@ -2,7 +2,7 @@
 #bim-benefits, #bim-benefits article, .asset-links a {
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
-.asset-jump, .design-permit a {
+.design-permit a {
   display: inline-flex;
   align-items: center;
   gap: 1em;
@@ -11,10 +11,12 @@
   color: var(--white);
   font: 500 clamp(12px, 3.5vw, 14px)/1.8 var(--sans);
 }
-.asset-jump { margin-top: 28px; }
-@media (max-width: 426px) {
-  .page-hero:has(.asset-jump) h1 { font-size: clamp(21px, 7.5vw, 32px); }
+/* Keep bookmarked and ordinary visits aligned below the fixed site header. */
+.section.bim-first {
+  --intro-top: calc(var(--header-h) + clamp(32px, 5vw, 72px));
+  padding-top: var(--intro-top);
 }
+.bim-first #bim-benefits { scroll-margin-top: var(--intro-top); }
 .asset-intro {
   display: grid;
   grid-template-columns: 2fr 3fr;
@@ -35,8 +37,8 @@
 }
 .asset-links p:first-child a { padding-top: 0; }
 .asset-links [aria-hidden] { font: 400 .7em/1.5 var(--sans); }
-.asset-links a:hover, .design-permit a:hover, .asset-jump:hover { color: var(--brass); }
-.asset-links a:focus-visible, .asset-jump:focus-visible, .design-permit a:focus-visible {
+.asset-links a:hover, .design-permit a:hover { color: var(--brass); }
+.asset-links a:focus-visible, .design-permit a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
@@ -57,7 +59,7 @@
   padding: clamp(20px, 2.8vw, 40px);
   border: 1px solid var(--line);
 }
-.vision-benefits h3 {
+.vision-benefits > article > :is(h2,h3) {
   margin: 0;
   color: var(--brass);
   font: 500 15px/1.8 var(--sans);
@@ -80,14 +82,15 @@
   border-top: 1px solid var(--line);
   padding-top: 20px;
 }
-.vision-benefits h4 {
+.vision-benefits article > div :is(h3,h4) {
   margin: 0 0 14px;
   min-height: 3.6em;
+  letter-spacing: normal;
   font: 600 clamp(15px, 1.5vw, 18px)/1.8 var(--serif);
   text-wrap: balance;
   color: var(--white);
 }
-.vision-benefits :is(h4,strong) span {
+.vision-benefits :is(h3,h4,strong) span {
   display: inline-block;
   max-width: 100%;
   letter-spacing: normal;
@@ -101,7 +104,7 @@
 .design-permit a { margin-left: 1em; }
 @media (max-width: 1000px) {
   .vision-benefits :is(.owner-topics,.design-topics,.builder-topics) { grid-template-columns: 1fr; }
-  .vision-benefits h4 { min-height: 0; font-size: clamp(16px,4.4vw,18px); }
+  .vision-benefits article > div :is(h3,h4) { min-height: 0; font-size: clamp(16px,4.4vw,18px); }
   .design-permit a { display: flex; width: fit-content; margin: 8px 0 0; }
 }
 @media (max-width: 800px) {
