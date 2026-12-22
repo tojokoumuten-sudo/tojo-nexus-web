@@ -3,7 +3,6 @@ const NAV = [
   { href: "mission.html", label: "MISSION" },
   { href: "service.html", label: "SERVICE" },
   { href: "bim.html", label: "BIM" },
-  { href: "nexus.html", label: "現場管制NEXUS" },
   { href: "career.html", label: "CAREER" },
   { href: "contact.html", label: "CONTACT" },
 ];
