@@ -71,17 +71,30 @@
 .service-page .vision-benefits .vision-benefit-title { font-family: var(--serif); font-size: 21px; line-height: 1.8; color: var(--white); margin: 16px 0; }
 .service-page .vision-benefits p:not(.vision-benefit-title) { font-size: 15px; line-height: 2; margin: 0; }
 .service-page .vision-benefits p:not(.vision-benefit-title) + p:not(.vision-benefit-title) { margin-top: 16px; }
-.service-page .owner-benefit { grid-column: 1 / -1; scroll-margin-top: calc(var(--header-h) + 24px); }
-.service-page .owner-benefit .vision-benefit-title { font-size: clamp(16px,4.8vw,25px); text-wrap: balance; }
-.service-page .owner-topics { display: grid; grid-template-columns: 1fr .92fr 1.08fr; gap: clamp(24px,3vw,48px); margin: 24px 0; }
-.service-page .owner-topics > div { border-top: 1px solid var(--line); padding-top: 20px; }
-.service-page .owner-topics h5 { font: 500 clamp(15px,1.5vw,18px)/1.8 var(--serif); color: var(--white); margin: 0 0 14px; min-height: 3.6em; text-wrap: balance; }
-.service-page .owner-topics h5 span, .service-page .owner-closing span { display: inline-block; max-width: 100%; letter-spacing: normal; }
-.service-page .owner-benefit .owner-closing { border-top: 1px solid var(--line); padding-top: 20px; text-wrap: balance; }
-.service-page .owner-closing strong { font: 500 18px/1.8 var(--serif); color: var(--brass); }
+.service-page :is(.owner-benefit,.design-benefit) { grid-column: 1 / -1; scroll-margin-top: calc(var(--header-h) + 24px); }
+.service-page :is(.owner-benefit,.design-benefit) .vision-benefit-title { font-size: clamp(16px,4.8vw,25px); text-wrap: balance; }
+.service-page :is(.owner-topics,.design-topics) { display: grid; grid-template-columns: 1fr .92fr 1.08fr; gap: clamp(24px,3vw,48px); margin: 24px 0; }
+.service-page :is(.owner-topics,.design-topics) > div { border-top: 1px solid var(--line); padding-top: 20px; }
+.service-page :is(.owner-topics,.design-topics) h5 { font: 500 clamp(15px,1.5vw,18px)/1.8 var(--serif); color: var(--white); margin: 0 0 14px; min-height: 3.6em; text-wrap: balance; }
+.service-page :is(.owner-topics,.design-topics) h5 span, .service-page :is(.owner-closing,.design-closing) span { display: inline-block; max-width: 100%; letter-spacing: normal; }
+.service-page :is(.owner-benefit,.design-benefit) :is(.owner-closing,.design-closing) { border-top: 1px solid var(--line); padding-top: 20px; text-wrap: balance; }
+.service-page :is(.owner-closing,.design-closing) strong { font: 500 18px/1.8 var(--serif); color: var(--brass); }
 @media (max-width: 1000px) {
-  .service-page .owner-topics { grid-template-columns: 1fr; }
-  .service-page .owner-topics h5, .service-page .owner-closing strong { min-height: 0; font-size: clamp(15px,4.4vw,18px); }
+  .service-page :is(.owner-topics,.design-topics) { grid-template-columns: 1fr; }
+  .service-page :is(.owner-topics,.design-topics) h5, .service-page :is(.owner-closing,.design-closing) strong { min-height: 0; font-size: clamp(15px,4.4vw,18px); }
+}
+.service-page .design-topics { grid-template-columns: 1fr 1fr 1.06fr; }
+.service-page .design-permit a { display: inline-flex; margin: 0 0 0 1em; font-size: 14px; gap: 12px; }
+.service-page .design-benefit + article { grid-column: 1 / -1; }
+@media (min-width: 1001px) {
+  .service-page .design-benefit + article { display: grid; grid-template-columns: 1fr 2fr; column-gap: clamp(24px,3vw,48px); }
+  .service-page .design-benefit + article > h4 { grid-column: 1; grid-row: 1; align-self: start; }
+  .service-page .design-benefit + article > .vision-benefit-title { grid-column: 1; grid-row: 1 / 4; margin-top: 42px; }
+  .service-page .design-benefit + article > p:not(.vision-benefit-title) { grid-column: 2; }
+}
+@media (max-width: 1000px) {
+  .service-page .design-topics { grid-template-columns: 1fr; }
+  .service-page .design-permit a { display: flex; width: fit-content; margin: 6px 0 0; font-size: clamp(12px,3.55vw,14px); }
 }
 .service-page .vision-policy-grid .service-text-link { margin-top: 24px; }
 .service-page .vision-world { margin: 24px 0 0; }
@@ -376,13 +389,28 @@
               </div>
               <p class="owner-closing"><strong><span>一度つくった建物の情報が、</span><span>これからの経営判断にも</span><span>生き続けます。</span></strong></p>
             </article>
-            <article>
-              <h4>設計事務所</h4>
-              <p class="vision-benefit-title">仕様を変えたときの差額を、<br>施主に説明できる。</p>
-              <p>会議室と隣室の間だけ、石こうボードを二重に張るとしたら。BIMで対象の壁を選び、増えるボードの面積を集計できます。</p>
-              <p>施工会社に追加の材料費と施工の手間を見積もってもらえば、どの壁に、いくらかけるのかを図面と金額で示せます。設計を固める前に、施主と予算の配分を決められます。</p>
-              <p>壁が厚くなったときは、扉の位置や通路の幅への影響も平面図や断面図で確認。変更点を施工者に伝えやすくなります。</p>
-              <p>確認申請用の図面の作成や、指摘を受けた箇所の修正もご相談ください。設計ご担当者と対象図面を確認します。</p>
+            <article class="design-benefit" id="design-benefits" aria-labelledby="design-benefits-title">
+              <h4 id="design-benefits-title">設計事務所</h4>
+              <p class="vision-benefit-title">図面を直す時間を、<br>より良い案を考える時間に。</p>
+              <div class="design-topics">
+                <div>
+                  <h5>一つの変更を、図面と表に反映。</h5>
+                  <p>「会議室の壁を一部ガラスにしたい」。この変更で、何枚の図面を直しますか。</p>
+                  <p>BIMなら、モデル上で壁を変更すると、連動する平面図や展開図、数量表にも変更が反映されます。同じ修正を繰り返す手間と修正漏れを減らし、その分、素材や納まりの検討に時間を使えます。</p>
+                </div>
+                <div>
+                  <h5><span>見た目と費用を、</span><span>並べて提案できる。</span></h5>
+                  <p>壁の全面をガラスにする案と、上部だけをガラスにする案。廊下の同じ位置から見た両案の3D画像と、工事費の差額を並べて示します。</p>
+                  <p>モデルに連動する数量表と、材料の単価や取付費を組み合わせれば、どの変更でいくら増減するかを概算できます。打ち合わせの場で施主の優先順位を確かめ、予算に合う案を絞り込めます。</p>
+                </div>
+                <div>
+                  <h5><span>現場の質疑を減らし、</span><span>設計の知恵を次の案件へ。</span></h5>
+                  <p>「自然光を廊下に届けたい。でも、会議中の資料は見せたくない」。上部だけをガラスにした理由と、視線を遮るために必要な壁の高さをモデルに残します。</p>
+                  <p>施工者は守るべき寸法を確認でき、設計者は同じ説明を繰り返す手間を減らせます。施工方法や費用・工程への影響も同じ壁にひも付けておけば、若手も先輩の判断を次の設計に生かせます。</p>
+                </div>
+              </div>
+              <p class="design-closing"><strong><span>施主の想いと、施工者の技術をつなぐ。</span><span>その中心に、設計者がいる。</span></strong></p>
+              <p class="design-permit">確認申請用の図面作成や、指摘を受けた箇所の修正もご相談ください。<a href="#bim-permit-roadmap" class="service-text-link">BIMによる確認申請の流れを見る <span aria-hidden="true">→</span></a></p>
             </article>
             <article>
               <h4>施工会社</h4>
