@@ -62,7 +62,12 @@
   .company-page .kicker { margin: 0 0 16px; }
   /* CODEX / 2026-12-22. Let the letter use one column, with natural wrapping on smaller screens. */
   .company-page .company-greeting { padding-block: clamp(32px, 5vh, 64px); }
-  .wrap.company-letter { max-width: 1080px; }
+  /* CODEX 2026-12-23. Give the revised closing sentence room without shrinking the mobile text. */
+  .wrap.company-letter { max-width: 1240px; }
+  .letter-detail { display: block; margin-top: .4em; }
+  @media (min-width: 1001px) {
+    .company-copy .letter-body p:last-child { text-wrap: balance; }
+  }
   .company-letter p { margin: 0; }
   .letter-heading {
     display: flex;
@@ -95,9 +100,9 @@
   @media (min-width: 1001px) {
     .wrap.company-letter { width: 92%; }
   }
-  @media (min-width: 1001px) and (max-width: 1140px) {
+  @media (min-width: 1001px) and (max-width: 1340px) {
     .wrap.company-letter { width: calc(100% - 56px); }
-    .company-copy { font-size: clamp(.8125rem, 1.28vw, .875rem); letter-spacing: .005em; }
+    .company-copy { font-size: clamp(.8125rem, 1.08vw, .875rem); letter-spacing: .005em; }
   }
   @media (min-width: 1001px) and (max-height: 820px) {
     .company-page .company-greeting { padding-block: 24px; }
@@ -207,12 +212,12 @@
           <div class="letter-body">
             <p>私はこれまで、現場監督として<span class="letter-unit">建設現場に携わってきました。</span></p>
             <p><span class="letter-unit">2D図面</span>を頭の中で<span class="letter-unit">3D</span>に置き換え、どれだけ丁寧に確認しても、工事が始まると認識の相違や<span class="letter-unit">想定外の問題</span>が生じます。</p>
-            <p>だからこそ、着工前にBIMで実際の現場と同じ<span class="letter-unit">施工順序</span>で建物を一度組み上げ、問題を先回りして<span class="letter-unit">解決する価値を</span>感じていました。</p>
-            <p class="letter-topic">BIMには、現場で生じた問題、<span class="letter-unit">熟練技術者</span>の判断とその根拠、そして結果までを<span class="letter-unit">蓄積できます。</span></p>
+            <p>だからこそ、着工前にBIMで実際の現場と同じ<span class="letter-unit">施工順序</span>で建物を組み上げ、問題を先回りして解決することに、<span class="letter-unit">大きな価値があると</span><span class="letter-unit">考えています。</span></p>
+            <p class="letter-topic">BIMは、一つひとつの部材に<span class="letter-unit">情報を持たせることができます。</span><span class="letter-detail">現場で生じた問題、<span class="letter-unit">熟練技術者</span>の判断とその根拠、そして結果までを蓄積することで、<span class="letter-unit">AIを活用して</span>過去の経験を次の現場に<span class="letter-unit">生かすことができます。</span></span></p>
             <p>一人の技術者が試行錯誤の末にたどり着いた答えが、<span class="letter-unit">AIを通じて、</span>いくつもの現場で同じように悩む技術者の<span class="letter-unit">役に立つ。</span></p>
             <p>そこに、私自身がこれから取り組むべき仕事があると感じました。</p>
             <p class="letter-topic">現場の経験を設計に還元することで、品質の向上や工事費の抑制につながり、完成後の<span class="letter-unit">維持管理にも役立ちます。</span></p>
-            <p>弊社は、日本人の建築士・<span class="letter-unit">施工管理技士</span>が直接品質管理を担い、<span class="letter-unit">ベトナム</span>の豊富な技術人材とコスト面の優位性を生かし、日本の建設会社を<span class="letter-unit">支えてまいります。</span></p>
+            <p>弊社は、日本人の建築士・<span class="letter-unit">施工管理技士</span>が直接品質管理を担い、<span class="letter-unit">ベトナム</span>の豊富な技術人材と<span class="letter-unit">コスト面の強み</span>を生かしながら、日本の建設会社の<span class="letter-unit">技術力と競争力</span>の向上に<span class="letter-unit">貢献してまいります。</span></p>
           </div>
           <div class="letter-end">
             <p class="letter-signature"><span class="company-name">株式会社Tojo nexus</span> <span class="director">代表取締役　<span class="name">東條 浩幸</span></span></p>
