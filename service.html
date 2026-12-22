@@ -71,29 +71,23 @@
 .service-page .vision-benefits .vision-benefit-title { font-family: var(--serif); font-size: 21px; line-height: 1.8; color: var(--white); margin: 16px 0; }
 .service-page .vision-benefits p:not(.vision-benefit-title) { font-size: 15px; line-height: 2; margin: 0; }
 .service-page .vision-benefits p:not(.vision-benefit-title) + p:not(.vision-benefit-title) { margin-top: 16px; }
-.service-page :is(.owner-benefit,.design-benefit) { grid-column: 1 / -1; scroll-margin-top: calc(var(--header-h) + 24px); }
-.service-page :is(.owner-benefit,.design-benefit) .vision-benefit-title { font-size: clamp(16px,4.8vw,25px); text-wrap: balance; }
-.service-page :is(.owner-topics,.design-topics) { display: grid; grid-template-columns: 1fr .92fr 1.08fr; gap: clamp(24px,3vw,48px); margin: 24px 0; }
-.service-page :is(.owner-topics,.design-topics) > div { border-top: 1px solid var(--line); padding-top: 20px; }
-.service-page :is(.owner-topics,.design-topics) h5 { font: 500 clamp(15px,1.5vw,18px)/1.8 var(--serif); color: var(--white); margin: 0 0 14px; min-height: 3.6em; text-wrap: balance; }
-.service-page :is(.owner-topics,.design-topics) h5 span, .service-page :is(.owner-closing,.design-closing) span { display: inline-block; max-width: 100%; letter-spacing: normal; }
-.service-page :is(.owner-benefit,.design-benefit) :is(.owner-closing,.design-closing) { border-top: 1px solid var(--line); padding-top: 20px; text-wrap: balance; }
-.service-page :is(.owner-closing,.design-closing) strong { font: 500 18px/1.8 var(--serif); color: var(--brass); }
+.service-page :is(.owner-benefit,.design-benefit,.builder-benefit) { grid-column: 1 / -1; scroll-margin-top: calc(var(--header-h) + 24px); }
+.service-page :is(.owner-benefit,.design-benefit,.builder-benefit) .vision-benefit-title { font-size: clamp(16px,4.8vw,25px); text-wrap: balance; }
+.service-page :is(.owner-topics,.design-topics,.builder-topics) { display: grid; grid-template-columns: 1fr .92fr 1.08fr; gap: clamp(24px,3vw,48px); margin: 24px 0; }
+.service-page :is(.owner-topics,.design-topics,.builder-topics) > div { border-top: 1px solid var(--line); padding-top: 20px; }
+.service-page :is(.owner-topics,.design-topics,.builder-topics) h5 { font: 500 clamp(15px,1.5vw,18px)/1.8 var(--serif); color: var(--white); margin: 0 0 14px; min-height: 3.6em; text-wrap: balance; }
+.service-page :is(.owner-topics,.design-topics,.builder-topics) h5 span, .service-page :is(.owner-closing,.design-closing,.builder-closing) span { display: inline-block; max-width: 100%; letter-spacing: normal; }
+.service-page :is(.owner-benefit,.design-benefit,.builder-benefit) :is(.owner-closing,.design-closing,.builder-closing) { border-top: 1px solid var(--line); padding-top: 20px; text-wrap: balance; }
+.service-page :is(.owner-closing,.design-closing,.builder-closing) strong { font: 500 18px/1.8 var(--serif); color: var(--brass); }
 @media (max-width: 1000px) {
-  .service-page :is(.owner-topics,.design-topics) { grid-template-columns: 1fr; }
-  .service-page :is(.owner-topics,.design-topics) h5, .service-page :is(.owner-closing,.design-closing) strong { min-height: 0; font-size: clamp(15px,4.4vw,18px); }
+  .service-page :is(.owner-topics,.design-topics,.builder-topics) { grid-template-columns: 1fr; }
+  .service-page :is(.owner-topics,.design-topics,.builder-topics) h5, .service-page :is(.owner-closing,.design-closing,.builder-closing) strong { min-height: 0; font-size: clamp(15px,4.4vw,18px); }
 }
-.service-page .design-topics { grid-template-columns: 1fr 1fr 1.06fr; }
+.service-page :is(.design-topics,.builder-topics) { grid-template-columns: 1fr 1fr 1.06fr; }
+.service-page .builder-benefit :is(h5, .builder-closing strong, .builder-message strong) { font-weight: 700; }
 .service-page .design-permit a { display: inline-flex; margin: 0 0 0 1em; font-size: 14px; gap: 12px; }
-.service-page .design-benefit + article { grid-column: 1 / -1; }
-@media (min-width: 1001px) {
-  .service-page .design-benefit + article { display: grid; grid-template-columns: 1fr 2fr; column-gap: clamp(24px,3vw,48px); }
-  .service-page .design-benefit + article > h4 { grid-column: 1; grid-row: 1; align-self: start; }
-  .service-page .design-benefit + article > .vision-benefit-title { grid-column: 1; grid-row: 1 / 4; margin-top: 42px; }
-  .service-page .design-benefit + article > p:not(.vision-benefit-title) { grid-column: 2; }
-}
 @media (max-width: 1000px) {
-  .service-page .design-topics { grid-template-columns: 1fr; }
+  .service-page :is(.design-topics,.builder-topics) { grid-template-columns: 1fr; }
   .service-page .design-permit a { display: flex; width: fit-content; margin: 6px 0 0; font-size: clamp(12px,3.55vw,14px); }
 }
 .service-page .vision-policy-grid .service-text-link { margin-top: 24px; }
@@ -412,12 +406,31 @@
               <p class="design-closing"><strong><span>施主の想いと、施工者の技術をつなぐ。</span><span>その中心に、設計者がいる。</span></strong></p>
               <p class="design-permit">確認申請用の図面作成や、指摘を受けた箇所の修正もご相談ください。<a href="#bim-permit-roadmap" class="service-text-link">BIMによる確認申請の流れを見る <span aria-hidden="true">→</span></a></p>
             </article>
-            <article>
-              <h4>施工会社</h4>
-              <p class="vision-benefit-title">工事の順番を見直し、<br>手戻りを減らす。</p>
-              <p>会議室の壁の中に配線を通す日、すでに両面にボードが張られていたら、いったん外す作業が必要になります。4D BIMなら、配線予定日の壁の状態を着工前に確かめられます。</p>
-              <p>片面を張ったら、配線と検査を済ませてからもう片面を閉じる。電気工事と内装工事の担当者がこの順番を共有すれば、職人の再手配や材料の無駄を減らせます。</p>
-              <p>変更した配管ルートと止水弁の位置を竣工モデルに残せば、漏水の連絡を受けた保守担当者は、該当する系統と止水弁を訪問前に確認できます。当時の現場監督に聞き直す手間が減り、修理の手配を早められます。</p>
+            <article class="builder-benefit" id="builder-benefits" aria-labelledby="builder-benefits-title">
+              <h4 id="builder-benefits-title">施工会社</h4>
+              <p class="vision-benefit-title">同じ図面を見ているのに、<br>なぜ、現場で認識がずれるのか。</p>
+              <div class="builder-topics">
+                <div>
+                  <h5><span>図面は2D、</span><span>現場は4D。</span></h5>
+                  <p>現場の技術者は、何枚もの図面を見比べ、頭の中で建物を立体的に組み立てます。どれだけ丁寧に確認しても、壁の中の配線ルートや工具を入れるスペースまで、全員が同じように思い描けるとは限りません。</p>
+                  <p>しかも、現場は日々変わります。</p>
+                  <p>「木曜に会議室の壁を両面とも仕上げます」<br>「金曜にその壁の中に配線を通します」</p>
+                  <p>別々の打ち合わせでは、どちらも予定どおりです。</p>
+                </div>
+                <div>
+                  <h5><span>誰が、いつ、どこで、</span><span>どんな工事をするのか。</span></h5>
+                  <p>完成時の3Dモデルでは、配線は壁の中にきれいに納まっています。ところが、この段取りでは金曜の朝にはもう壁が閉じています。</p>
+                  <p>4D BIMでは、3Dモデルに工程表を結び付け、現場と同じ順番で建物を組み上げます。日付を選べば、誰がどこで何をする予定か、周囲の壁や天井はどこまで仕上がっているかを全員で確認できます。</p>
+                </div>
+                <div>
+                  <h5><span>何が起き、どう判断し、</span><span>どんな結果になったのか。</span></h5>
+                  <p>いざ工事が始まり、会議室の配線が急きょ二日遅れたとします。電気工が「ここは開けておきたい」と範囲を示し、内装の職人が「それなら、配線の確認が済んだ隣室から仕上げよう」と提案します。</p>
+                  <p>その結果、内装工事を止めずに済み、ボードの張り直しも防げた。こうした不測の事態に、技術者が何を見て、なぜその手順を選んだのか。結果とともに、モデル上の壁にひも付けて残します。</p>
+                </div>
+              </div>
+              <p class="builder-closing"><strong><span>完成した壁からは見えない、</span><span>技術者の判断を次の世代へ。</span></strong></p>
+              <p>引き渡し後、BIMでその壁を選ぶ。改修を担う技術者は、施工写真から壁の中の配線を確認できる。次の現場を担う若手は、当時の工程と記録から、先輩がどう考え、どう動いたかを学べる。</p>
+              <p class="builder-message"><strong>施工BIMは、建物の情報とともに、熟練の技術者の判断とその結果を次の世代に引き継ぐデータベースです。</strong></p>
             </article>
           </div>
         </section>
