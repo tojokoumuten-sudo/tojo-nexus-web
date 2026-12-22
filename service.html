@@ -44,6 +44,7 @@
 .service-page .service-task-list { list-style: none; margin: 26px 0; padding: 0; }
 .service-page .service-task-list li { border-top: 1px solid var(--line); padding: 20px 0 0; margin-top: 20px; }
 .service-page .service-task-list li:first-child { margin-top: 0; }
+.service-page #design-cost, .service-page #bim-benefits { scroll-margin-top: calc(var(--header-h) + 24px); }
 .service-page .service-task-list strong { display: block; font-size: 16px; color: var(--white); font-weight: 500; }
 .service-page .service-task-list span { display: block; font-size: 15px; line-height: 1.95; margin-top: 8px; }
 .service-page .service-output { font-size: 14px; line-height: 1.9; margin: auto 0 24px; padding: 20px 0 0; border-top: 1px solid var(--line); }
@@ -200,10 +201,11 @@
       <div class="wrap"><div class="service-hero-layout"><div class="service-hero-copy">
         <p class="kicker">Service / 設計事務所・施工会社のBIM制作支援</p>
         <h1>施工BIM・<br>Revitモデリングの<br>制作支援。<span class="en-line" lang="en">Construction BIM &amp; Revit modeling support.</span></h1>
-        <p class="service-hero-lead">設計事務所・施工会社の皆さまへ。お手元の図面から、設計変更の説明に使う断面図や、現場で納まりを確かめる施工モデルを作成します。</p>
+        <p class="service-hero-lead">お手元の図面から、設計の検討に使う断面図や、現場で納まりを確かめる施工モデルを作成します。材料の数量と工事の順番を見える形にし、施主・設計者・施工者が着工前に工事費を検討できるよう支援します。</p>
         <nav class="service-jump" aria-label="サービスの対象・相談の進め方・ビジョン">
           <a href="#for-designers">設計事務所の方へ <span aria-hidden="true">↘</span></a>
           <a href="#for-builders">施工会社の方へ <span aria-hidden="true">↘</span></a>
+          <a href="#bim-benefits">施主の方へ <span aria-hidden="true">↘</span></a>
           <a href="#our-vision">私たちが目指すBIM <span aria-hidden="true">↘</span></a>
           <a href="#request-guide">相談前に揃えること・費用の考え方 <span aria-hidden="true">↘</span></a>
         </nav></div></div>
@@ -234,8 +236,14 @@
               <li><strong>確認申請に向けた作図のご相談</strong><span>設計ご担当者の指示と提出先の要件をもとに、作図や修正をお手伝いできる範囲を確認します。</span></li>
               <li><strong>整合確認と、設計変更の共有</strong><span>図面の食い違いや取り合いを確認し、検討事項を整理。決定した変更をモデルと資料へ反映します。</span></li>
               <li><strong>施主説明・比較検討の資料づくり</strong><span>平面図・断面図・3D画像で、空間や仕様、変更箇所を共有。施主や専門業者との合意形成を支えます。</span></li>
+              <li id="design-cost">
+                <strong>設計段階で工事費の見通しを立てる</strong>
+                <span>間仕切り壁の下地や石こうボードまで一つずつ3Dで再現し、どこにどの材料がどれだけ必要かを集計表にまとめます。</span>
+                <span>3Dモデルと工程表を連動させた「4Dモデル」で、誰がいつ、どこで何をするのかを示します。作業時に周囲の壁や天井がどこまで仕上がっているかも確認できます。</span>
+                <span>施工会社は、モデルと集計表をもとに工事費を見積もれます。設計段階でその見積りと予算を照らし合わせ、材料や仕様を検討できます。</span>
+              </li>
             </ul>
-            <p class="service-output"><span>お渡しするものの例</span>設計検討用モデル／確認申請用図面・データ／整合確認・質疑一覧／説明・比較用の図面と3D資料</p>
+            <p class="service-output"><span>お渡しするものの例</span>設計検討用モデル／確認申請用図面・データ／整合確認・質疑一覧／説明・比較用の図面と3D資料／材料の集計表／4Dモデル</p>
             <a class="service-text-link" href="contact.html">設計段階のBIM制作を相談する <span aria-hidden="true">→</span></a>
           </article>
           <article class="service-audience" id="for-builders" aria-labelledby="builders-heading">
@@ -246,9 +254,11 @@
             <ul class="service-task-list">
               <li><strong>施工モデル・施工図の作成支援</strong><span>設計図書をもとに施工に必要な詳しさでモデル化。平面図・断面図を取り出し、寸法や注記を整えます。</span></li>
               <li><strong>干渉チェックと、未決定事項の整理</strong><span>意匠・構造・設備・配管・ダクトの干渉を、着工前に検出します。位置と確認事項をまとめ、関係者へ共有します。</span></li>
-              <li><strong>打ち合わせ資料・数量・変更対応</strong><span>図面・3D画像・質疑一覧、面積や部材数量を整理。合意した範囲で施工中の変更を反映し、現場に伴走します。</span></li>
+              <li><strong>打ち合わせ資料の作成と変更対応</strong><span>図面・3D画像・質疑一覧を用意し、打ち合わせで決まった変更を、合意した範囲でモデルと資料に反映します。</span></li>
+              <li><strong>見積りと発注に使う数量の集計</strong><span>間仕切り壁なら、下地材の本数や石こうボードの面積を階ごと、部屋ごとに集計します。設計変更の前後で数量を比べれば、どの工区で材料がどれだけ増減するかを確認できます。</span></li>
+              <li><strong>4D BIMで施工手順を検討</strong><span>工程表と3Dモデルを連動させ、工事の進み方を日ごとに示します。例えば、大型機器の搬入日に、通り道となる間仕切り壁がすでに立っていないかを確認できます。</span><span>通路がふさがる場合は、機器を先に搬入する案と、壁の一部を後で施工する案を比較。専門業者と作業順や人員の手配を調整できます。</span></li>
             </ul>
-            <p class="service-output"><span>お渡しするものの例</span>施工確認用モデル／施工図・打ち合わせ資料／干渉・質疑一覧／数量資料</p>
+            <p class="service-output"><span>お渡しするものの例</span>施工確認用モデル／施工図・打ち合わせ資料／干渉・質疑一覧／工区別の数量集計表／施工手順を示す4Dモデル</p>
             <a class="service-text-link" href="contact.html">施工段階のBIM制作を相談する <span aria-hidden="true">→</span></a>
           </article>
         </div>
@@ -327,27 +337,32 @@
           </article>
         </div>
 
-        <section class="vision-value" aria-labelledby="vision-value-heading">
+        <section class="vision-value" id="bim-benefits" aria-labelledby="vision-value-heading">
           <p class="vision-topic">03 / 施主・設計・施工が得るもの</p>
-          <h3 id="vision-value-heading">BIMを使うと、何が変わるか。</h3>
+          <h3 id="vision-value-heading">BIMで何が変わるか。</h3>
+          <p>「会議室の声が隣に漏れないようにしたい。予算も守りたい」<br>施主・設計者・施工者が同じ間仕切り壁のモデルを見ながら、壁の仕様と工事の進め方を検討できます。</p>
           <div class="vision-benefits">
             <article>
               <h4>施主・建物の所有者</h4>
-              <p class="vision-benefit-title">扉を選ぶと、<br>型番や修繕履歴をたどれる。</p>
-              <p>2Dの平面図で扉の開き方を示す円弧からは、型番までは読み取れません。BIMでは扉一枚が一つの要素です。位置・寸法・型番を登録し、その扉に点検や部品交換の記録を結び付けられます。</p>
-              <p>引き渡し後もこの建物データベースを更新し、AIの検索機能と連携すれば、「同じ型番の扉はどこにあるか」「前回いつ部品を交換したか」を普段の言葉で調べ、次の修繕計画に生かせます。</p>
-              <p>完成前には、パースで伝えにくい扉の開き方や家具との間隔も3Dで確認できます。決めた寸法と納まりを図面で共有すれば、仕上がりが施工業者ごとの経験や解釈に左右されにくくなります。</p>
+              <p class="vision-benefit-title">必要な性能を守り、<br>施工費を抑える。</p>
+              <p>どの壁に、何を、どれだけ使うか。材料の数量や単価などの積算情報をBIMで細かく整理するほど、仕様を変えたときの差額が明確になります。</p>
+              <p>施工方法や作業の順番まで4D BIMで具体化し、積算情報と結び付ければ、段取りによる費用の違いも比べられます。壁を張り直さずに済む手順を選ぶことで、遮音性能を保ちながら施工費を抑えられます。</p>
+              <p>パースでは伝わりにくい扉と家具の間隔も3Dで確認。決めた寸法を図面で共有すれば、仕上がりが施工業者ごとの経験や解釈に左右されにくくなります。</p>
+              <p>2D図面の線だけでは分からない扉の型番や修繕履歴も、BIMでは扉一枚ごとに記録できます。引き渡し後にこのデータベースをAI検索と連携すれば、同じ型番の扉を探して部品交換をまとめて計画できます。</p>
             </article>
             <article>
               <h4>設計事務所</h4>
-              <p class="vision-benefit-title">一か所の変更を、<br>関係する図面で確かめられる。</p>
-              <p>例えば窓の高さを変えるとき、同じ窓を平面図・立面図・建具表で照合できます。施主には室内からの見え方を示し、施工者には変更した高さを断面で伝えられます。</p>
+              <p class="vision-benefit-title">仕様を変えたときの差額を、<br>施主に説明できる。</p>
+              <p>会議室と隣室の間だけ、石こうボードを二重に張るとしたら。BIMで対象の壁を選び、増えるボードの面積を集計できます。</p>
+              <p>施工会社に追加の材料費と施工の手間を見積もってもらえば、どの壁に、いくらかけるのかを図面と金額で示せます。設計を固める前に、施主と予算の配分を決められます。</p>
+              <p>壁が厚くなったときは、扉の位置や通路の幅への影響も平面図や断面図で確認。変更点を施工者に伝えやすくなります。</p>
               <p>確認申請用の図面の作成や、指摘を受けた箇所の修正もご相談ください。設計ご担当者と対象図面を確認します。</p>
             </article>
             <article>
               <h4>施工会社</h4>
-              <p class="vision-benefit-title">着工前の納まりから、<br>引き渡し後の対応まで。</p>
-              <p>梁を避けて配管をどこに通すか。断面に寸法を入れて専門業者と確認し、現場に入る前に施工する位置を決められます。</p>
+              <p class="vision-benefit-title">工事の順番を見直し、<br>手戻りを減らす。</p>
+              <p>会議室の壁の中に配線を通す日、すでに両面にボードが張られていたら、いったん外す作業が必要になります。4D BIMなら、配線予定日の壁の状態を着工前に確かめられます。</p>
+              <p>片面を張ったら、配線と検査を済ませてからもう片面を閉じる。電気工事と内装工事の担当者がこの順番を共有すれば、職人の再手配や材料の無駄を減らせます。</p>
               <p>変更した配管ルートと止水弁の位置を竣工モデルに残せば、漏水の連絡を受けた保守担当者は、該当する系統と止水弁を訪問前に確認できます。当時の現場監督に聞き直す手間が減り、修理の手配を早められます。</p>
             </article>
           </div>
