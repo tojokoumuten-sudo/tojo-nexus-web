@@ -1,18 +1,24 @@
 /* CODEX / 2026-09-26. Load after all existing page styles.
    The home film stylesheet hid the existing official brand image.
    Keep that asset; share the established footer type across all public pages. */
+/* CODEX 2026-12-22. Clip the 944 x 1088 logo to its silver disc.
+   The original white margin and drop shadow fall outside the visible circle. */
+.header .brand img {
+  object-fit: cover;
+  object-position: center top;
+  clip-path: circle(42.7% at 50.4% 49.5%);
+  transform: scale(1.16);
+  background: transparent;
+  filter: grayscale(1);
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+
 .cinema-home .header .brand img {
   display: block;
   flex: 0 0 48px;
   width: 48px;
   height: 48px;
-  object-fit: contain;
-  object-position: center;
-  border-radius: 50%;
-  background: transparent;
-  filter: grayscale(1);
-  mix-blend-mode: normal;
-  opacity: 1;
 }
 
 /* CODEX / 2026-10-14: share the homepage's outlined label on every page.
