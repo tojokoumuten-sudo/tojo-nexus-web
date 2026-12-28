@@ -67,9 +67,12 @@
           <p class="line-label">LINE</p>
           <img class="line-qr" src="images/line-qr.png" alt="LINE QR code / 公式LINE">
         </div>
-        <form id="contact-form" class="form" style="scroll-margin-top:calc(var(--header-h) + 24px)" action="https://formsubmit.co/tojo-h@tojo-nexus.com" method="POST">
-          <input type="hidden" name="_subject" value="Tojo nexus サイトからの問い合わせ">
-          <input type="hidden" name="_captcha" value="false">
+        <form id="contact-form" class="form" style="scroll-margin-top:calc(var(--header-h) + 24px)" action="https://api.web3forms.com/submit" method="POST">
+          <!-- access_key は公開用の鍵 -->
+          <input type="hidden" name="access_key" value="64808fb6-45a5-43d3-ad25-6750acd45746">
+          <input type="hidden" name="subject" value="Tojo nexus サイトからの問い合わせ">
+          <input type="hidden" name="from_name" value="Tojo nexus ホームページ">
+          <input type="hidden" name="redirect" value="https://www.tojo-nexus.com/thanks.html">
           <label><span class="lbl">名前<i lang="en">Name</i></span><input name="name" autocomplete="name" required></label>
           <label><span class="lbl">会社名<i lang="en">Company</i></span><input name="company" autocomplete="organization"></label>
           <label><span class="lbl">役職<i lang="en">Title</i></span><input name="title"></label>
@@ -87,6 +90,7 @@
           </label>
           <label><span class="lbl">メッセージ<i lang="en">Message</i></span><textarea name="message" required></textarea></label>
           <button class="btn btn-primary" type="submit">送信する<small lang="en">Send</small></button>
+          <p id="form-error" role="alert" hidden>送信できませんでした。お手数ですが、<a href="mailto:tojo-h@tojo-nexus.com">tojo-h@tojo-nexus.com</a> へメールでお送りください。入力した内容は、この画面に残っています。<br><span lang="en">Your message could not be sent. Please email us instead. Your text is still on this page.</span></p>
         </form>
       </div>
     </section>
@@ -130,5 +134,6 @@
 <script src="js/motion.js?v=20260922-motion1"></script>
 <!-- CODEX / 2026-10-14: select family inquiries when arriving from the family service. -->
 <script src="js/family.js?v=20261014-family1"></script>
+<script src="js/contact.js?v=20261228-form1"></script>
 </body>
 </html>

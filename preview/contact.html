@@ -27,9 +27,10 @@
           <p class="line-label">LINE</p>
           <img class="line-qr" src="images/line-qr.png" alt="LINE QR code / 公式LINE">
         </div>
-        <form class="form" action="https://formsubmit.co/tojo-h@tojo-nexus.com" method="POST">
-          <input type="hidden" name="_subject" value="Tojo nexus サイトからの問い合わせ">
-          <input type="hidden" name="_captcha" value="false">
+        <form class="form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="64808fb6-45a5-43d3-ad25-6750acd45746">
+          <input type="hidden" name="subject" value="Tojo nexus サイトからの問い合わせ">
+          <input type="hidden" name="redirect" value="https://www.tojo-nexus.com/thanks.html">
           <label><span class="lbl">名前<i lang="en">Name</i></span><input name="name" required></label>
           <label><span class="lbl">会社名<i lang="en">Company</i></span><input name="company"></label>
           <label><span class="lbl">役職<i lang="en">Title</i></span><input name="title"></label>
