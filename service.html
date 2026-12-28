@@ -79,6 +79,7 @@
 <!-- CODEX / 2026-09-27: keep the hero phrase intact on narrow phones. -->
 <style id="service-seo-narrow">@media (max-width: 360px) { body.service-page .page-hero h1 { font-size: 28px; } }</style>
 <!-- CODEX / 2026-09-27: remove the rejected model diagram and collapse its column. -->
+<style id="service-owners">.service-page .service-audience.service-audience-wide { grid-column: 1 / -1; } @media (max-width: 350px) { .service-page .service-audience-wide .service-promise { font-size: 17px; } } .service-page .service-audience-wide > p a { color: var(--white); border-bottom: 1px solid var(--brass); } @media (min-width: 1001px) { .service-page .service-audience-wide .service-task-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 40px; } .service-page .service-audience-wide .service-task-list li:nth-child(2) { margin-top: 0; } }</style>
 <style id="service-hero-simple">.service-page .service-hero-layout { display: block; } .service-page .service-hero-copy { max-width: 52rem; }</style>
 <link rel="stylesheet" href="css/family.css?v=20261014-family2">
 <script>
@@ -125,13 +126,13 @@
     <!-- CODEX / 2026-09-27: clarify service scope and guide requests to the existing FAQ. -->
     <header class="page-hero">
       <div class="wrap"><div class="service-hero-layout"><div class="service-hero-copy">
-        <p class="kicker">Service / 設計事務所・施工会社のBIM制作支援</p>
+        <p class="kicker">Service / 施主・設計事務所・施工会社のBIM制作支援</p>
         <h1>施工BIM・<br>Revitモデリングの<br>制作支援。<span class="en-line" lang="en">Construction BIM &amp; Revit modeling support.</span></h1>
         <p class="service-hero-lead">お手元の図面から、設計の検討に使う断面図や、現場で納まりを確かめる施工モデルを作成します。材料の数量と工事の順番を見える形にし、施主・設計者・施工者が着工前に工事費を検討できるよう支援します。</p>
         <nav class="service-jump" aria-label="サービスの対象・相談の進め方・ビジョン">
           <a href="#for-designers">設計事務所の方へ <span aria-hidden="true">↘</span></a>
           <a href="#for-builders">施工会社の方へ <span aria-hidden="true">↘</span></a>
-          <a href="bim.html#for-owners">施主の方へ <span aria-hidden="true">↘</span></a>
+          <a href="#owner-services">施主の方へ <span aria-hidden="true">↘</span></a>
           <a href="bim.html#our-vision">私たちが目指すBIM <span aria-hidden="true">↘</span></a>
           <a href="#request-guide">相談前に揃えること・費用の考え方 <span aria-hidden="true">↘</span></a>
         </nav></div></div>
@@ -186,6 +187,22 @@
             </ul>
             <p class="service-output"><span>お渡しするものの例</span>施工確認用モデル／施工図・打ち合わせ資料／干渉・質疑一覧／工区別の数量集計表／施工手順を示す4Dモデル</p>
             <a class="service-text-link" href="contact.html">施工段階のBIM制作を相談する <span aria-hidden="true">→</span></a>
+          </article>
+          <!-- Claude / 2026-12-29: 施主向けの業務を3つ目の節として追加。 -->
+          <article class="service-audience service-audience-wide" id="owner-services" aria-labelledby="owner-services-heading">
+            <p class="kicker">For owners</p>
+            <h3 id="owner-services-heading">施主の皆さまへ</h3>
+            <p class="service-promise">建てる前に、見て決める。<br>建てた後も、使える情報に。</p>
+            <p>図面だけでは分かりにくい広さや納まり、変えたときの違いを、3Dと数量で確かめられる形にします。設計者や施工会社と同じモデルを見ながら、納得して決められるよう支えます。施主にとってのBIMの価値は、<a href="bim.html#for-owners">BIMで何が変わるか</a>でもご紹介しています。</p>
+            <ul class="service-task-list">
+              <li><strong>図面を3Dにして、建てる前に確かめる</strong><span>設計図面をもとに、部屋の広さや天井の高さ、窓からの見え方、家具や機器の置き場所を3Dで確かめられるようにします。完成してからの「思っていたのと違う」を、建てる前に見つけやすくなります。</span></li>
+              <li><strong>変える前に、見た目と数量を比べる</strong><span>「ここを変えたら、どうなる？」。変更前と変更後の案を同じ位置から見た3D画像で並べ、材料の数量がどれだけ増減するかも一覧にします。工事費は、その数量をもとに施工会社が見積もります。</span></li>
+              <li><strong>設計者・施工会社との打ち合わせ資料</strong><span>確かめたい点、決めたい点を、平面図・断面図・3D画像にまとめます。決まった変更は、合意した範囲でモデルと資料に反映し、関係者が同じ情報を見られるようにします。</span></li>
+              <li><strong>改装の前に、今の建物を3Dに</strong><span>今ある図面から、お使いの建物を3Dにします。例えば飲食店なら、新しい厨房機器を置いて扉を開けたときに、通路がふさがらないかを、買う前に確かめられます。</span></li>
+              <li><strong>建てた後も使える情報をまとめる</strong><span>竣工時の情報をもとにモデルを整え、機器の品番や取扱説明書、点検の時期を建物の情報としてまとめます。次の改装や修繕を計画するときの手がかりになります。</span></li>
+            </ul>
+            <p class="service-output"><span>ご用意できる資料の例</span>確認用の3Dモデルと画像／変更前後の比較資料／数量の増減の一覧／打ち合わせ資料／機器と点検の情報をまとめた建物のモデル</p>
+            <a class="service-text-link" href="contact.html">建てる前・改装の前に相談する <span aria-hidden="true">→</span></a>
           </article>
         </div>
         <p class="detail-note service-scope">対応する部位、モデルの詳しさ、納品形式、更新範囲・支援期間は、案件ごとに決定します。設計内容は設計者、施工上の確認事項は施工者と共有しながら進めます。数量はモデルと入力情報に基づき、算出条件と合わせてお渡しします。</p>
